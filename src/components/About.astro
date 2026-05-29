@@ -1,0 +1,140 @@
+---
+const skills = [
+  { name: 'Astro', level: 95 },
+  { name: 'TypeScript', level: 90 },
+  { name: 'Tailwind CSS', level: 95 },
+  { name: 'GSAP', level: 88 },
+  { name: 'Node.js', level: 85 },
+  { name: 'UI / UX', level: 82 }
+];
+
+const highlights = [
+  {
+    icon: 'spark',
+    title: 'تصميم يُلهم',
+    text: 'واجهات نظيفة، هوية بصرية واضحة، وتفاصيل تصنع الفرق.'
+  },
+  {
+    icon: 'bolt',
+    title: 'أداء فائق',
+    text: 'Lighthouse 95+، زمن تحميل تحت الثانيتين، وتحسين SEO كامل.'
+  },
+  {
+    icon: 'code',
+    title: 'كود نظيف',
+    text: 'بنية قابلة للتوسّع، مكونات قابلة لإعادة الاستخدام، ووثائق واضحة.'
+  }
+];
+---
+
+<section id="about" class="relative py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-14 items-start">
+      <div class="lg:col-span-5">
+        <span class="section-label gsap-fade">عن كريم</span>
+        <h2 class="section-title gsap-fade-up">
+          مطوّر يصنع <span class="neon-text">تجارب رقمية</span> لا تُنسى
+        </h2>
+        <p class="gsap-fade-up mt-6 text-white/70 leading-relaxed">
+          أنا كريم، مطوّر ويب ومبدع رقمي بخبرة أكثر من 6 سنوات في بناء مواقع
+          وتطبيقات ويب حديثة. أجمع بين الجانب التقني والبصري لأقدّم حلولاً تدمج
+          بين الجمال، السرعة، وسهولة الاستخدام.
+        </p>
+        <p class="gsap-fade-up mt-4 text-white/60 leading-relaxed">
+          أؤمن أن المنتج الرقمي الناجح ليس مجرد كود يعمل، بل تجربة متكاملة تبدأ
+          من الفكرة وتنتهي بعميل راضٍ. من الشركات الناشئة إلى العلامات
+          التجارية الكبرى، ساعدت أكثر من 40 عميلاً على إطلاق حضور رقمي مميّز.
+        </p>
+
+        <div class="gsap-fade-up mt-10 flex flex-wrap gap-4">
+          <a href="#projects" class="neon-btn">استكشف المشاريع</a>
+          <a
+            href="mailto:hello@karim.dev?subject=طلب%20السيرة%20الذاتية"
+            class="ghost-btn"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+            طلب السيرة الذاتية
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+        {
+          highlights.map((h) => (
+            <div class="glass-card p-6 gsap-fade-up sm:first:col-span-2">
+              <div class="w-12 h-12 rounded-xl bg-neon/10 border border-neon/30 flex items-center justify-center text-neon mb-4">
+                {h.icon === 'spark' && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 2l2.39 5.66L20 10l-5.61 2.34L12 18l-2.39-5.66L4 10l5.61-2.34L12 2z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+                {h.icon === 'bolt' && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M13 2L4 14h7l-1 8 10-12h-7l1-8z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+                {h.icon === 'code' && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M8 6l-6 6 6 6m8-12l6 6-6 6M14 4l-4 16"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-2">{h.title}</h3>
+              <p class="text-white/60 leading-relaxed">{h.text}</p>
+            </div>
+          ))
+        }
+
+        <div class="glass-card p-6 sm:col-span-2 gsap-fade-up">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-lg font-semibold">المهارات التقنية</h3>
+            <span class="text-xs text-white/40 tracking-wider">
+              STACK & TOOLS
+            </span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+            {
+              skills.map((s) => (
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="text-white/80">{s.name}</span>
+                    <span class="text-neon font-mono">{s.level}%</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-l from-neon to-neon-soft"
+                      style={`width:${s.level}%`}
+                    />
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

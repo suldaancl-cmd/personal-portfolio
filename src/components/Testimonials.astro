@@ -1,0 +1,121 @@
+---
+const testimonials = [
+  {
+    name: 'أحمد الزهراني',
+    role: 'مدير تسويق، شركة بيرل',
+    avatar: 'أ',
+    hue: '#00f0ff',
+    text: 'كريم أحد أفضل من تعاملت معهم في مجال الويب. الاحترافية والتسليم في الوقت المحدد مع جودة تفوق التوقعات. الموقع صار أداة تسويقية حقيقية ترفع المبيعات.',
+    rating: 5
+  },
+  {
+    name: 'سارة الحربي',
+    role: 'مؤسّسة، Luma Studio',
+    avatar: 'س',
+    hue: '#4df4ff',
+    text: 'تعاونت مع كريم لبناء الهوية الرقمية للستوديو، والنتيجة أبهرتني. ذوقه البصري وإتقانه للتفاصيل الدقيقة يصنعان الفارق — الزبائن يعلّقون على الموقع في كل اجتماع.',
+    rating: 5
+  },
+  {
+    name: 'محمد العتيبي',
+    role: 'CTO، Flow Tech',
+    avatar: 'م',
+    hue: '#00f0ff',
+    text: 'طلبنا منه أتمتة سير عمل كنا نستهلك فيه ساعات يومياً، وقدّم لنا حلاً يوفّر أكثر من 20 ساعة أسبوعياً. كود نظيف، توثيق ممتاز، وتواصل راقٍ.',
+    rating: 5
+  },
+  {
+    name: 'نورة السبيعي',
+    role: 'صاحبة متجر إلكتروني',
+    avatar: 'ن',
+    hue: '#4df4ff',
+    text: 'المتجر الجديد غيّر شكل أعمالنا بالكامل. تحسّن الأداء، تضاعفت الطلبات، وتجربة الشراء صارت أسهل بكثير. أنصح بكريم بدون تردّد.',
+    rating: 5
+  }
+];
+
+const clients = [
+  'Pearl Co.',
+  'Luma Studio',
+  'Flow Tech',
+  'Aura Agency',
+  'Mira Restaurant',
+  'Zen Architects'
+];
+---
+
+<section id="testimonials" class="relative py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="section-label gsap-fade">آراء العملاء</span>
+      <h2 class="section-title gsap-fade-up">
+        يقولون عن <span class="neon-text">العمل معي</span>
+      </h2>
+      <p class="gsap-fade-up mt-5 text-white/60 text-lg">
+        أصدق ما يعكس جودة العمل هو رضا العميل. هذه بعض الكلمات من شركاء
+        ساعدتهم على بناء حضورهم الرقمي.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {
+        testimonials.map((t) => (
+          <figure class="glass-card p-7 lg:p-8 gsap-fade-up relative">
+            <svg
+              class="absolute top-6 left-6 w-10 h-10 text-neon/30"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M9 7H5a2 2 0 00-2 2v4a2 2 0 002 2h2v2a4 4 0 01-4 4v2a6 6 0 006-6V9a2 2 0 00-2-2zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2v2a4 4 0 01-4 4v2a6 6 0 006-6V9a2 2 0 00-2-2z" />
+            </svg>
+
+            <div class="flex items-center gap-1 text-neon mb-5" aria-label={`${t.rating} من 5 نجوم`}>
+              {Array.from({ length: t.rating }).map(() => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.39 5.66L20 10l-5.61 2.34L12 18l-2.39-5.66L4 10l5.61-2.34L12 2z" />
+                </svg>
+              ))}
+            </div>
+
+            <blockquote class="text-white/80 leading-relaxed text-lg mb-6">
+              {t.text}
+            </blockquote>
+
+            <figcaption class="flex items-center gap-4 pt-5 border-t border-white/5">
+              <div
+                class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-dark shrink-0"
+                style={`background: linear-gradient(135deg, ${t.hue}, #4df4ff);`}
+                aria-hidden="true"
+              >
+                {t.avatar}
+              </div>
+              <div>
+                <div class="font-semibold text-white">{t.name}</div>
+                <div class="text-sm text-white/50">{t.role}</div>
+              </div>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="gsap-fade-up mt-20">
+      <div class="divider-line mb-10"></div>
+      <p class="text-center text-xs text-white/40 tracking-[0.3em] uppercase mb-8">
+        شركاء ثقوا بعملي
+      </p>
+      <div
+        class="flex flex-wrap justify-center items-center gap-x-12 gap-y-5 text-white/40"
+      >
+        {
+          clients.map((c) => (
+            <span class="font-semibold text-lg hover:text-neon transition-colors cursor-default">
+              {c}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
